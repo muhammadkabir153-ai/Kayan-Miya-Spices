@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ha">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portion Tracker — Kayan Miya (Full)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b6fb8">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Portion Tracker — Kayan Miya</h1>
+      <div class="pill">Offline-ready</div>
+    </header>
+
+    <main class="card">
+      <section class="controls">
+        <input id="newName" type="text" placeholder="Sunan kaya (e.g. Attaruhu)">
+        <input id="newPurchaseCost" type="number" placeholder="Total purchase cost (₦)" min="0" step="1">
+        <input id="newPortionPrice" type="number" placeholder="Portion price (₦)" min="0" step="1">
+        <input id="newStock" type="number" placeholder="Initial stock (portions)" min="0" step="1">
+        <button id="addBtn" class="btn">Add Item</button>
+
+        <div class="right-actions">
+          <button id="exportCsv" class="btn small">Export CSV</button>
+          <button id="resetBtn" class="btn ghost small">Reset Counts</button>
+          <button id="clearAllBtn" class="btn ghost small danger">Clear All</button>
+        </div>
+      </section>
+
+      <table id="itemsTable" aria-label="Kayan Miya Table">
+        <thead>
+          <tr>
+            <th>Kaya</th>
+            <th>Cost (₦)</th>
+            <th>Portion Price (₦)</th>
+            <th>Stock</th>
+            <th>Sold</th>
+            <th class="right">Total Sales (₦)</th>
+            <th class="right">Profit (₦)</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="totals">
+        <div class="tot-card">Total Portions Sold: <strong id="totalQty">0</strong></div>
+        <div class="tot-card">Total Sales: <strong id="totalSales">₦0</strong></div>
+        <div class="tot-card">Overall Profit: <strong id="totalProfit">₦0</strong></div>
+      </div>
+    </main>
+
+    <section class="card" style="margin-top:14px;">
+      <h3>Debtors (Customers who owe)</h3>
+      <div class="controls">
+        <input id="debtorName" type="text" placeholder="Customer name">
+        <input id="debtorAmount" type="number" placeholder="Amount (₦)" min="0" step="1">
+        <input id="debtorNote" type="text" placeholder="Note (optional)">
+        <button id="addDebtor" class="btn">Add Debtor</button>
+        <div class="right-actions">
+          <button id="exportDebts" class="btn small">Export Debts CSV</button>
+        </div>
+      </div>
+      <table id="debtsTable">
+        <thead><tr><th>Name</th><th>Amount (₦)</th><th>Note</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>Saved in this browser (localStorage). Install: browser menu → Add to Home screen.</footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
